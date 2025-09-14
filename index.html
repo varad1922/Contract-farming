@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract Farming in Maharashtra & Punjab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+            min-height: 100vh;
+            color: #2d5016;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #4a7c59 0%, #5d8a6b 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(74, 124, 89, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 3px solid #4a7c59;
+            border-radius: 50px;
+            outline: none;
+            background: white;
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #2d5016;
+            box-shadow: 0 6px 20px rgba(74, 124, 89, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .states-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .state-column {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid #e8f5e8;
+        }
+
+        .state-header {
+            background: linear-gradient(135deg, #4a7c59 0%, #5d8a6b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+        }
+
+        .state-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .district-card {
+            background: #f8fdf8;
+            border: 2px solid #e0f0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .district-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 124, 89, 0.2);
+            border-color: #4a7c59;
+        }
+
+        .district-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d5016;
+            margin-bottom: 10px;
+        }
+
+        .crop-info {
+            color: #4a7c59;
+            margin-bottom: 8px;
+        }
+
+        .crop-info strong {
+            color: #2d5016;
+        }
+
+        .companies {
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .states-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+
+        .stats-bar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a7c59;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Contract Farming Portal</h1>
+            <p class="subtitle">Connecting Farmers with Agribusiness in Maharashtra & Punjab</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">24</div>
+                <div class="stat-label">Districts Covered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Partner Companies</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Crop Varieties</div>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search districts, crops, or companies...">
+        </div>
+
+        <div class="states-container">
+            <div class="state-column">
+                <div class="state-header">
+                    <h2>Maharashtra</h2>
+                    <p>Leading in Sugarcane & Cotton Contract Farming</p>
+                </div>
+                
+                <div class="district-card" data-search="nashik grapes wine sugarcane reliance mahindra">
+                    <div class="district-name">Nashik</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Grapes, Sugarcane, Onions</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 45,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹2.5 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> Reliance Fresh, Mahindra Agri, Sula Vineyards</div>
+                </div>
+
+                <div class="district-card" data-search="pune vegetables tomato potato mahindra tata">
+                    <div class="district-name">Pune</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Vegetables, Tomatoes, Potatoes</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 32,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹3.2 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> Mahindra Agri, Tata Chemicals, Field Fresh</div>
+                </div>
+
+                <div class="district-card" data-search="kolhapur sugarcane cotton bajaj reliance">
+                    <div class="district-name">Kolhapur</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Sugarcane, Cotton, Soybeans</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 38,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹2.8 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> Bajaj Hindusthan, Reliance Agri, Godrej Agrovet</div>
+                </div>
+
+                <div class="district-card" data-search="satara strawberry grapes flowers mahindra">
+                    <div class="district-name">Satara</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Strawberries, Grapes, Flowers</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 25,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹4.5 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> Mahindra Agri, Fresh Del Monte, Symrise</div>
+                </div>
+
+                <div class="district-card" data-search="ahmednagar sugarcane cotton onion reliance">
+                    <div class="district-name">Ahmednagar</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Sugarcane, Cotton, Onions</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 42,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹2.6 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> Reliance Agri, Godrej Agrovet, Mahindra Agri</div>
+                </div>
+
+                <div class="district-card" data-search="solapur cotton sugarcane soybean bajaj">
+                    <div class="district-name">Solapur</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Cotton, Sugarcane, Soybeans</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 35,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹2.4 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> Bajaj Hindusthan, Godrej Agrovet, Rasi Seeds</div>
+                </div>
+            </div>
+
+            <div class="state-column">
+                <div class="state-header">
+                    <h2>Punjab</h2>
+                    <p>Pioneer in Wheat & Rice Contract Farming</p>
+                </div>
+
+                <div class="district-card" data-search="ludhiana wheat rice potato pepsi adani">
+                    <div class="district-name">Ludhiana</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Wheat, Rice, Potatoes</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 55,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹3.8 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> PepsiCo, Adani Agri, ITC Limited</div>
+                </div>
+
+                <div class="district-card" data-search="amritsar wheat rice basmati itc adani">
+                    <div class="district-name">Amritsar</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Basmati Rice, Wheat</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 48,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹4.2 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> ITC Limited, Adani Agri, KRBL Limited</div>
+                </div>
+
+                <div class="district-card" data-search="jalandhar wheat rice vegetables pepsi">
+                    <div class="district-name">Jalandhar</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Wheat, Rice, Vegetables</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 40,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹3.5 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> PepsiCo, Field Fresh, Mahindra Agri</div>
+                </div>
+
+                <div class="district-card" data-search="patiala wheat rice cotton itc">
+                    <div class="district-name">Patiala</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Wheat, Rice, Cotton</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 45,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹3.6 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> ITC Limited, Adani Agri, Godrej Agrovet</div>
+                </div>
+
+                <div class="district-card" data-search="bathinda wheat rice cotton pepsi adani">
+                    <div class="district-name">Bathinda</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Wheat, Rice, Cotton</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 38,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹3.4 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> PepsiCo, Adani Agri, Rasi Seeds</div>
+                </div>
+
+                <div class="district-card" data-search="sangrur wheat rice basmati krbl itc">
+                    <div class="district-name">Sangrur</div>
+                    <div class="crop-info"><strong>Primary Crops:</strong> Basmati Rice, Wheat</div>
+                    <div class="crop-info"><strong>Contract Area:</strong> 42,000 hectares</div>
+                    <div class="crop-info"><strong>Average Income:</strong> ₹4.0 lakhs/hectare</div>
+                    <div class="companies"><strong>Partner Companies:</strong> KRBL Limited, ITC Limited, Adani Agri</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults">
+            <h3>No districts found matching your search</h3>
+            <p>Try searching for different crops, districts, or company names</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchBox = document.getElementById('searchBox');
+            const districtCards = document.querySelectorAll('.district-card');
+            const noResults = document.getElementById('noResults');
+            const stateColumns = document.querySelectorAll('.state-column');
+
+            searchBox.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                let visibleCards = 0;
+
+                districtCards.forEach(card => {
+                    const searchData = card.getAttribute('data-search').toLowerCase();
+                    const districtName = card.querySelector('.district-name').textContent.toLowerCase();
+                    const cropInfo = card.textContent.toLowerCase();
+
+                    if (searchTerm === '' || 
+                        searchData.includes(searchTerm) || 
+                        districtName.includes(searchTerm) || 
+                        cropInfo.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        visibleCards++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show/hide state columns based on visible cards
+                stateColumns.forEach(column => {
+                    const visibleCardsInColumn = column.querySelectorAll('.district-card[style="display: block;"], .district-card:not([style*="display: none"])').length;
+                    if (searchTerm === '' || visibleCardsInColumn > 0) {
+                        column.style.display = 'block';
+                    } else {
+                        column.style.display = 'none';
+                    }
+                });
+
+                // Show no results message
+                if (visibleCards === 0 && searchTerm !== '') {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            });
+
+            // Add click animation to cards
+            districtCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-3px)';
+                    }, 150);
+                });
+            });
+
+            // Add smooth scrolling for better UX
+            searchBox.addEventListener('focus', function() {
+                this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    </script>
+</body>
+</html>
